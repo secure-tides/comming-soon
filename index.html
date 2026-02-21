@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0A0E27">
+    <title>SecureTides 2026 — Coming Soon</title>
+    <meta name="description" content="SecureTides 2026 — We're getting things ready. Check back soon.">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%230066FF' d='M16 4L4 10v6c0 7 4 13 10 15s12-4 14-11L16 4z'/%3E%3Cpath fill='%2300D9FF' d='M16 16l-4 4 4 4 8-8-4-4-4 4z'/%3E%3C/svg%3E" sizes="32x32">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #0A0E27;
+            --bg-soft: #111827;
+            --primary: #0066FF;
+            --primary-light: #3385FF;
+            --accent: #00D9FF;
+            --text: #FFFFFF;
+            --text-muted: rgba(255, 255, 255, 0.7);
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        html, body {
+            min-height: 100vh;
+            background: var(--bg);
+            color: var(--text);
+            font-family: 'Outfit', -apple-system, BlinkMacSystemFont, sans-serif;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 2rem 1rem;
+        }
+        body {
+            background-image:
+                radial-gradient(ellipse 80% 60% at 50% 20%, rgba(0, 102, 255, 0.15) 0%, transparent 50%),
+                radial-gradient(ellipse 60% 50% at 80% 80%, rgba(0, 217, 255, 0.08) 0%, transparent 50%);
+        }
+        .wrap {
+            max-width: 480px;
+        }
+        .logo {
+            font-size: 1.75rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            margin-bottom: 0.25rem;
+        }
+        .logo span { color: var(--primary-light); }
+        .year {
+            font-size: 1rem;
+            font-weight: 500;
+            color: var(--text-muted);
+            margin-bottom: 2rem;
+        }
+        h1 {
+            font-size: clamp(1.75rem, 5vw, 2.25rem);
+            font-weight: 600;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .tagline {
+            font-size: 1.05rem;
+            line-height: 1.6;
+            color: var(--text-muted);
+            margin-bottom: 2.5rem;
+        }
+        /* Work in progress badge */
+        .wip-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+            padding: 0.6rem 1.25rem;
+            background: rgba(0, 102, 255, 0.12);
+            border: 1px solid rgba(0, 102, 255, 0.35);
+            border-radius: 2rem;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--primary-light);
+            letter-spacing: 0.04em;
+            margin-bottom: 2rem;
+            animation: badge-pulse 2.5s ease-in-out infinite;
+        }
+        .wip-badge .wip-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--accent);
+            animation: dot-blink 1.2s ease-in-out infinite;
+        }
+        .wip-badge .wip-dot:nth-child(2) { animation-delay: 0.2s; }
+        .wip-badge .wip-dot:nth-child(3) { animation-delay: 0.4s; }
+        @keyframes badge-pulse {
+            0%, 100% { opacity: 1; box-shadow: 0 0 0 0 rgba(0, 102, 255, 0.2); }
+            50% { opacity: 0.95; box-shadow: 0 0 20px 4px rgba(0, 102, 255, 0.15); }
+        }
+        @keyframes dot-blink {
+            0%, 100% { opacity: 0.4; transform: scale(0.9); }
+            50% { opacity: 1; transform: scale(1.2); }
+        }
+        /* Progress bar strip */
+        .progress-wrap {
+            width: 100%;
+            max-width: 280px;
+            height: 6px;
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 3px;
+            overflow: hidden;
+            margin: 0 auto 2rem;
+        }
+        .progress-bar {
+            height: 100%;
+            width: 40%;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            border-radius: 3px;
+            animation: progress-slide 2s ease-in-out infinite;
+        }
+        @keyframes progress-slide {
+            0% { transform: translateX(-100%); }
+            50% { transform: translateX(250%); }
+            100% { transform: translateX(-100%); }
+        }
+        /* Construction / gear icon */
+        .construction-icons {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+        .construction-icons svg {
+            width: 32px;
+            height: 32px;
+            color: var(--text-muted);
+            opacity: 0.6;
+            animation: gear-spin 4s linear infinite;
+        }
+        .construction-icons svg:nth-child(2) { animation-direction: reverse; animation-duration: 5s; }
+        .construction-icons svg:nth-child(3) { animation-duration: 3.5s; }
+        @keyframes gear-spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        /* Floating particles */
+        .particles {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            overflow: hidden;
+        }
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: var(--primary);
+            border-radius: 50%;
+            opacity: 0.25;
+            animation: float 12s infinite ease-in-out;
+        }
+        .particle:nth-child(1) { left: 15%; animation-delay: 0s; }
+        .particle:nth-child(2) { left: 35%; animation-delay: 2s; background: var(--accent); }
+        .particle:nth-child(3) { left: 55%; animation-delay: 4s; }
+        .particle:nth-child(4) { left: 75%; animation-delay: 1s; background: var(--accent); }
+        .particle:nth-child(5) { left: 90%; animation-delay: 3s; }
+        @keyframes float {
+            0%, 100% { transform: translateY(100vh) scale(0); opacity: 0; }
+            10% { opacity: 0.25; }
+            90% { opacity: 0.15; }
+            100% { transform: translateY(-20px) scale(1); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+    <div class="particles" aria-hidden="true">
+        <span class="particle"></span>
+        <span class="particle"></span>
+        <span class="particle"></span>
+        <span class="particle"></span>
+        <span class="particle"></span>
+    </div>
+    <div class="wrap">
+        <div class="logo">Secure<span>Tides</span></div>
+        <div class="year">2026</div>
+        <h1>Coming soon</h1>
+        <p class="tagline">We're getting things ready. Check back soon for the full site.</p>
+        <div class="wip-badge">
+            <span class="wip-dot" aria-hidden="true"></span>
+            <span class="wip-dot" aria-hidden="true"></span>
+            <span class="wip-dot" aria-hidden="true"></span>
+            Work in progress
+        </div>
+        <div class="progress-wrap">
+            <div class="progress-bar" role="presentation"></div>
+        </div>
+        <div class="construction-icons" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M6 6l3 3-3 3M18 6l-3 3 3 3M6 18l3-3-3-3M18 18l-3-3 3-3"/><circle cx="12" cy="12" r="2.5"/></svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83M19.07 4.93l-2.83 2.83M7.76 16.24l-2.83 2.83"/></svg>
+        </div>
+    </div>
+</body>
+</html>
